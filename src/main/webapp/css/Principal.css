@@ -1,0 +1,96 @@
+/* Estilos simples para la página principal y componentes */
+:root {
+  --primary: #e50914;
+  --dark: #111;
+  --muted: #666;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site {
+  background: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-main {
+  flex: 1;
+  background: #fff;
+}
+
+.section-pelicula {
+  max-width: 100%;
+  padding: 32px 0;
+  background: #fff;
+}
+
+.section-pelicula.container {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.section-pelicula .container {
+  max-width: 100%;
+  padding: 0 12px;
+}
+
+
+.section-title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #111;
+  text-align: center;
+}
+.site-footer {
+  background: #07132a;
+  color: #fff;
+  padding: 28px 0;
+  margin-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-brand {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.footer-copy {
+  font-size: 14px;
+  color: #dfe8f6;
+}
+
+@media (max-width: 720px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-brand {
+    font-size: 24px;
+  }
+
+  .section-title {
+    font-size: 35px;
+  }
+}
