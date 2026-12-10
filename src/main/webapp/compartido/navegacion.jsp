@@ -12,8 +12,8 @@
         <c:when test="${not empty sessionScope.usuarioLogueado}">
           <div class="d-flex align-items-center gap-2 text-white">
             <span>Hola, <strong>${sessionScope.usuarioLogueado.usuario}</strong></span>
-            <c:if test="${sessionScope.usuarioLogueado.rol == 'ADMIN'}">
-              <a class="btn btn-danger btn-sm" href="${pageContext.request.contextPath}/admin">Panel Admin</a>
+            <c:if test="${sessionScope.usuarioLogueado.rol != 'CLIENTE'}">
+              <a class="btn btn-danger btn-sm" href="${pageContext.request.contextPath}/admin">${sessionScope.usuarioLogueado.rol == 'ADMIN' ? 'Panel Admin' : 'Mi Panel'}</a>
             </c:if>
             <a class="btn btn-outline-light btn-sm" href="${pageContext.request.contextPath}/logout">Salir</a>
           </div>

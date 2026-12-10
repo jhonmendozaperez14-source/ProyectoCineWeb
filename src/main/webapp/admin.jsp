@@ -1,9 +1,10 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<c:if test="${empty sessionScope.usuarioLogueado || sessionScope.usuarioLogueado.rol != 'ADMIN'}">
+<c:if test="${empty sessionScope.usuarioLogueado || sessionScope.usuarioLogueado.rol == 'CLIENTE'}">
   <c:redirect url="/formulario" />
 </c:if>
+<c:set var="rol" value="${sessionScope.usuarioLogueado.rol}" />
 <!DOCTYPE html>
 <html lang="es-PE">
 <head>
@@ -20,11 +21,46 @@
   <jsp:include page="/compartido/navegacion.jsp" />
 
   <main class="container my-4">
+    <!-- TRABAJADORES (solo ADMIN) -->
+    <c:if test="${rol == 'ADMIN'}">
+      <div class="card shadow mb-4">
+        <div class="card-header bg-success text-white"><h2 class="h5 mb-0">Trabajadores</h2></div>
+        <div class="card-body text-dark">
+          <form action="${pageContext.request.contextPath}/admin" method="post" enctype="multipart/form-data" class="d-flex gap-2 mb-3">
+            <input type="hidden" name="accion" value="crear_trabajador">
+            <input name="usuario" class="form-control" placeholder="Usuario (solo letras)" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+" required>
+            <input type="password" name="clave" class="form-control" placeholder="Clave (8 dígitos)" pattern="[0-9]{8}" required>
+            <select name="rol" class="form-select w-auto">
+              <option>PROMOCIONES</option><option>PELICULAS</option><option>DULCERIA</option>
+            </select>
+            <button class="btn btn-success">Crear</button>
+          </form>
+
+          <c:forEach items="${usuarios}" var="u">
+            <c:if test="${u.rol != 'ADMIN'}">
+              <form action="${pageContext.request.contextPath}/admin" method="post" class="d-flex gap-2 mb-1 align-items-center">
+                <input type="hidden" name="accion" value="cambiar_rol">
+                <input type="hidden" name="id" value="${u.id}">
+                <span class="flex-grow-1">${u.usuario}</span>
+                <select name="rol" class="form-select form-select-sm w-auto">
+                  <c:forTokens items="CLIENTE,PROMOCIONES,PELICULAS,DULCERIA" delims="," var="r">
+                    <option ${u.rol == r ? 'selected' : ''}>${r}</option>
+                  </c:forTokens>
+                </select>
+                <button class="btn btn-warning btn-sm">Asignar</button>
+              </form>
+            </c:if>
+          </c:forEach>
+        </div>
+      </div>
+    </c:if>
+
     <!-- PELÍCULAS -->
+    <c:if test="${rol == 'ADMIN' || rol == 'PELICULAS'}">
     <div class="card shadow mb-4">
       <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
         <h2 class="h5 mb-0">Gestión de Películas</h2>
-        <span class="badge bg-dark">ADMIN</span>
+        <span class="badge bg-dark">${rol}</span>
       </div>
       <div class="card-body text-dark">
         <form action="${pageContext.request.contextPath}/admin" method="post" enctype="multipart/form-data" class="row g-3 mb-4">
@@ -74,8 +110,10 @@
         </div>
       </div>
     </div>
+    </c:if>
 
     <!-- PROMOCIONES -->
+    <c:if test="${rol == 'ADMIN' || rol == 'PROMOCIONES'}">
     <div class="card shadow mb-4">
       <div class="card-header bg-primary text-white"><h2 class="h5 mb-0">Gestión de Promociones</h2></div>
       <div class="card-body text-dark">
@@ -120,9 +158,11 @@
         </table>
       </div>
     </div>
+    </c:if>
 
     <!-- MENÚ Y BOLETOS -->
     <div class="row g-4">
+      <c:if test="${rol == 'ADMIN' || rol == 'DULCERIA'}">
       <div class="col-md-5">
         <div class="card shadow">
           <div class="card-header bg-dark text-white"><h2 class="h6 mb-0">Precios Dulcería</h2></div>
@@ -148,7 +188,9 @@
           </div>
         </div>
       </div>
+      </c:if>
 
+      <c:if test="${rol == 'ADMIN'}">
       <div class="col-md-7">
         <div class="card shadow">
           <div class="card-header bg-dark text-white"><h2 class="h6 mb-0">Entradas Vendidas</h2></div>
@@ -167,6 +209,7 @@
           </div>
         </div>
       </div>
+      </c:if>
     </div>
   </main>
 

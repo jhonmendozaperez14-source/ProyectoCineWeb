@@ -1,8 +1,14 @@
 package app.data.interfaces;
 
+import java.util.List;
 import app.modelos.Usuario;
 
 public interface IUsuario {
-	public Usuario iniciarSesion(String usuario, String clave);
-	public boolean registrarCliente(String usuario, String clave);
+    Usuario iniciarSesion(String usuario, String clave);
+    boolean registrarCliente(String usuario, String clave);
+
+    // NUEVO
+    boolean crearTrabajador(String usuario, String clave, String rol);
+    boolean cambiarRol(int id, String rol);
+    List<Usuario> listar();
 }
