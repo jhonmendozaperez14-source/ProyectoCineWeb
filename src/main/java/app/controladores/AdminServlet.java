@@ -92,6 +92,7 @@ public class AdminServlet extends HttpServlet {
         // NUEVO: verificar permiso según el rol antes de hacer nada
         Usuario actual = (Usuario) session.getAttribute("usuarioLogueado");
         boolean esGestionCuentas = "crear_trabajador".equals(accion) || "cambiar_rol".equals(accion);
+        boolean esEliminarCuenta = "eliminar_trabajador".equals(accion);
         if (!puede(actual.getRol(), accion)) {
             session.setAttribute("MENSAJE_ERROR", "No tienes permiso para esta acción.");
             response.sendRedirect(request.getContextPath() + "/admin");
@@ -102,21 +103,25 @@ public class AdminServlet extends HttpServlet {
             if (esGestionCuentas) { // NUEVO (solo llega aquí el ADMIN)
                 String rol = request.getParameter("rol");
                 boolean ok = false;
-                if (rol != null && rol.matches("PROMOCIONES|PELICULAS|DULCERIA|CLIENTE")) {
+                if (rol != null && rol.matches("PROMOCIONES|PELICULAS|DULCERIA")) {
                     if ("cambiar_rol".equals(accion)) {
                         ok = usuarioDAO.cambiarRol(Integer.parseInt(request.getParameter("id")), rol);
                     } else {
                         String usuario = request.getParameter("usuario");
                         String clave = request.getParameter("clave");
                         if (usuario != null && usuario.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+")
-                                && clave != null && clave.matches("[0-9]{8}")
-                                && !rol.equals("CLIENTE")) {
+                                && clave != null && clave.matches("[0-9]{8}")) {
                             ok = usuarioDAO.crearTrabajador(usuario, clave, rol);
                         }
                     }
                 }
                 session.setAttribute(ok ? "MENSAJE" : "MENSAJE_ERROR",
                         ok ? "Cuenta guardada" : "No se pudo guardar la cuenta (¿el usuario ya existe?)");
+
+            } else if (esEliminarCuenta) { // NUEVO (solo ADMIN)
+                boolean ok = usuarioDAO.eliminar(Integer.parseInt(request.getParameter("id")));
+                session.setAttribute(ok ? "MENSAJE" : "MENSAJE_ERROR",
+                        ok ? "Cuenta eliminada" : "No se pudo eliminar la cuenta");
 
             } else if ("agregar_pelicula".equals(accion)) {
                 Pelicula p = new Pelicula();
@@ -194,4 +199,5 @@ public class AdminServlet extends HttpServlet {
         response.sendRedirect(request.getContextPath() + "/admin");
     }
 }
+
 
