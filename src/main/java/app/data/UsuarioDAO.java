@@ -83,7 +83,7 @@ public class UsuarioDAO implements IUsuario {
 
     @Override
     public boolean cambiarRol(int id, String rol) {
-        String sql = "UPDATE usuario SET rol = ? WHERE id = ? AND rol <> 'ADMIN'";
+        String sql = "UPDATE usuario SET rol = ? WHERE id = ? AND rol NOT IN ('ADMIN', 'CLIENTE')";
         try (Connection cn = Mysql.obtenerConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
             ps.setString(1, rol);
@@ -95,10 +95,10 @@ public class UsuarioDAO implements IUsuario {
         }
     }
 
-    // Elimina una cuenta; nunca borra a un ADMIN.
+    // Elimina un trabajador; nunca borra a un ADMIN ni a un CLIENTE.
     @Override
     public boolean eliminar(int id) {
-        String sql = "DELETE FROM usuario WHERE id = ? AND rol <> 'ADMIN'";
+        String sql = "DELETE FROM usuario WHERE id = ? AND rol NOT IN ('ADMIN', 'CLIENTE')";
         try (Connection cn = Mysql.obtenerConexion();
              PreparedStatement ps = cn.prepareStatement(sql)) {
             ps.setInt(1, id);
@@ -112,7 +112,7 @@ public class UsuarioDAO implements IUsuario {
     @Override
     public List<Usuario> listar() {
         List<Usuario> lista = new ArrayList<>();
-        String sql = "SELECT id, usuario, rol FROM usuario ORDER BY usuario";
+        String sql = "SELECT id, usuario, rol FROM usuario WHERE rol <> 'CLIENTE' ORDER BY usuario";
         try (Connection cn = Mysql.obtenerConexion();
              PreparedStatement ps = cn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {

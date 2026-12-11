@@ -103,15 +103,14 @@ public class AdminServlet extends HttpServlet {
             if (esGestionCuentas) { // NUEVO (solo llega aquí el ADMIN)
                 String rol = request.getParameter("rol");
                 boolean ok = false;
-                if (rol != null && rol.matches("PROMOCIONES|PELICULAS|DULCERIA|CLIENTE")) {
+                if (rol != null && rol.matches("PROMOCIONES|PELICULAS|DULCERIA")) {
                     if ("cambiar_rol".equals(accion)) {
                         ok = usuarioDAO.cambiarRol(Integer.parseInt(request.getParameter("id")), rol);
                     } else {
                         String usuario = request.getParameter("usuario");
                         String clave = request.getParameter("clave");
                         if (usuario != null && usuario.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+")
-                                && clave != null && clave.matches("[0-9]{8}")
-                                && !rol.equals("CLIENTE")) {
+                                && clave != null && clave.matches("[0-9]{8}")) {
                             ok = usuarioDAO.crearTrabajador(usuario, clave, rol);
                         }
                     }

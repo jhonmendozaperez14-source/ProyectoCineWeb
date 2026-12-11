@@ -41,14 +41,14 @@
           </form>
 
           <c:forEach items="${usuarios}" var="u">
-            <c:if test="${u.rol != 'ADMIN'}">
+            <c:if test="${u.rol != 'ADMIN' && u.rol != 'CLIENTE'}">
               <div class="d-flex gap-2 mb-1 align-items-center">
               <form action="${pageContext.request.contextPath}/admin" method="post" class="d-flex gap-2 flex-grow-1 align-items-center">
                 <input type="hidden" name="accion" value="cambiar_rol">
                 <input type="hidden" name="id" value="${u.id}">
                 <span class="flex-grow-1">${u.usuario}</span>
                 <select name="rol" class="form-select form-select-sm w-auto">
-                  <c:forTokens items="CLIENTE,PROMOCIONES,PELICULAS,DULCERIA" delims="," var="r">
+                  <c:forTokens items="PROMOCIONES,PELICULAS,DULCERIA" delims="," var="r">
                     <option ${u.rol == r ? 'selected' : ''}>${r}</option>
                   </c:forTokens>
                 </select>
