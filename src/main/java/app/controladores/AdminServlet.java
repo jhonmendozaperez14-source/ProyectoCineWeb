@@ -92,6 +92,7 @@ public class AdminServlet extends HttpServlet {
         // NUEVO: verificar permiso según el rol antes de hacer nada
         Usuario actual = (Usuario) session.getAttribute("usuarioLogueado");
         boolean esGestionCuentas = "crear_trabajador".equals(accion) || "cambiar_rol".equals(accion);
+        boolean esEliminarCuenta = "eliminar_trabajador".equals(accion);
         if (!puede(actual.getRol(), accion)) {
             session.setAttribute("MENSAJE_ERROR", "No tienes permiso para esta acción.");
             response.sendRedirect(request.getContextPath() + "/admin");
@@ -117,6 +118,11 @@ public class AdminServlet extends HttpServlet {
                 }
                 session.setAttribute(ok ? "MENSAJE" : "MENSAJE_ERROR",
                         ok ? "Cuenta guardada" : "No se pudo guardar la cuenta (¿el usuario ya existe?)");
+
+            } else if (esEliminarCuenta) { // NUEVO (solo ADMIN)
+                boolean ok = usuarioDAO.eliminar(Integer.parseInt(request.getParameter("id")));
+                session.setAttribute(ok ? "MENSAJE" : "MENSAJE_ERROR",
+                        ok ? "Cuenta eliminada" : "No se pudo eliminar la cuenta");
 
             } else if ("agregar_pelicula".equals(accion)) {
                 Pelicula p = new Pelicula();
@@ -194,4 +200,5 @@ public class AdminServlet extends HttpServlet {
         response.sendRedirect(request.getContextPath() + "/admin");
     }
 }
+
 

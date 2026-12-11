@@ -95,6 +95,20 @@ public class UsuarioDAO implements IUsuario {
         }
     }
 
+    // Elimina una cuenta; nunca borra a un ADMIN.
+    @Override
+    public boolean eliminar(int id) {
+        String sql = "DELETE FROM usuario WHERE id = ? AND rol <> 'ADMIN'";
+        try (Connection cn = Mysql.obtenerConexion();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     @Override
     public List<Usuario> listar() {
         List<Usuario> lista = new ArrayList<>();
