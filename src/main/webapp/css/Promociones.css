@@ -21,9 +21,7 @@ body {
 }
 
 
-/* =========================
-   NAVBAR
-========================= */
+
 
 .navbar {
     height: 75px;
@@ -84,9 +82,7 @@ body {
 }
 
 
-/* =========================
-   HERO
-========================= */
+
 
 .hero {
     min-height: 480px;
@@ -146,9 +142,7 @@ body {
 }
 
 
-/* =========================
-   BUTTONS
-========================= */
+
 
 .primary-btn {
     border: none;
@@ -174,9 +168,7 @@ body {
 }
 
 
-/* =========================
-   FILTERS
-========================= */
+
 
 .filters {
     padding: 45px 8%;
@@ -210,9 +202,6 @@ select {
 }
 
 
-/* =========================
-   PROMOTIONS
-========================= */
 
 .promotions-section {
     padding: 70px 8%;
@@ -248,9 +237,7 @@ select {
 }
 
 
-/* =========================
-   CARDS
-========================= */
+
 
 .promotion-card {
     background: #151515;
@@ -328,9 +315,7 @@ select {
 }
 
 
-/* =========================
-   REWARDS
-========================= */
+
 
 .rewards {
     margin: 30px 8% 80px;
@@ -419,9 +404,7 @@ select {
 }
 
 
-/* =========================
-   MODAL
-========================= */
+
 
 .modal {
     position: fixed;
@@ -519,9 +502,7 @@ select {
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+
 
 footer {
     padding: 40px 8%;
@@ -572,9 +553,7 @@ footer p {
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
+
 
 @media (max-width: 900px) {
 
@@ -652,7 +631,7 @@ footer p {
     }
 }
 
-/* Detalles visuales de la experiencia de promociones */
+
 .promo-page {
     overflow: hidden;
 }

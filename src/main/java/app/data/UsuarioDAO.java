@@ -35,8 +35,7 @@ public class UsuarioDAO implements IUsuario {
         return u;
     }
 
-    // Reconstruido a partir del .class (no se pudo decompilar exacto).
-    // Hace lo mismo: si el usuario existe devuelve false, si no lo inserta como CLIENTE.
+   
     @Override
     public boolean registrarCliente(String usuario, String clave) {
         String checkSql = "SELECT id FROM usuario WHERE usuario = ?";
@@ -61,7 +60,7 @@ public class UsuarioDAO implements IUsuario {
         }
     }
 
-    // ===================== NUEVO =====================
+
 
     @Override
     public boolean crearTrabajador(String usuario, String clave, String rol) {
@@ -95,7 +94,7 @@ public class UsuarioDAO implements IUsuario {
         }
     }
 
-    // Elimina un trabajador; nunca borra a un ADMIN ni a un CLIENTE.
+  
     @Override
     public boolean eliminar(int id) {
         String sql = "DELETE FROM usuario WHERE id = ? AND rol NOT IN ('ADMIN', 'CLIENTE')";

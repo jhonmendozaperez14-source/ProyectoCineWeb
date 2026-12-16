@@ -1,4 +1,4 @@
-/* Styles for boleteria page */
+
 .boleteria-page {
   padding: 36px 0 60px;
   background: #fff;
@@ -17,13 +17,13 @@
 
 .boleteria-grid {
   display: grid;
-  grid-template-columns: 260px 1fr; /* match pelicula card width on the left, form on the right */
+  grid-template-columns: 260px 1fr;
   gap: 24px;
 }
 
-/* larger movie summary card on the left */
+
 .boleteria-summary {
-  background: transparent; /* make clean */
+  background: transparent; 
   padding: 0;
   border-radius: 8px;
   border: none;
@@ -43,7 +43,7 @@
 .boleteria-movie-title { margin:8px 0 0; font-weight:800; font-size:18px; }
 .boleteria-movie-meta { margin:4px 0 0; color:#777; font-size:13px; }
 
-/* move existing summary styles into left column adjustments */
+
 .boleteria-summary p, .boleteria-summary .boleteria-movie-meta { color: #333; }
 
 .boleteria-form label {

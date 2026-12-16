@@ -65,7 +65,6 @@ public class FormularioServlet extends HttpServlet {
         session.setAttribute("usuarioRegistrado", u.getUsuario());
         session.setAttribute("MENSAJE", "Bienvenido, " + u.getUsuario());
 
-        // CAMBIO: antes solo ADMIN; ahora también los trabajadores van al panel
         if (u.getRol() != null && !"CLIENTE".equalsIgnoreCase(u.getRol())) {
             response.sendRedirect(request.getContextPath() + "/admin");
         } else if (movieId != null && !movieId.isEmpty()) {

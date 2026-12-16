@@ -341,7 +341,7 @@
         </div>
       </div>
 
-      <!-- Cuadrado al costado para el cliente: Entradas + Comida de Menú/Dulcería -->
+     
       <c:if test="${rol == 'CLIENTE'}">
         <div class="col-12 col-lg-7">
           <div class="pedido-square-card w-100 h-100">
@@ -357,7 +357,7 @@
 
             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-center">
               <div class="pedido-list-scroll d-flex flex-column gap-3" id="contenedorPedidos">
-                <!-- Entradas compradas en Boletería -->
+              
                 <c:forEach items="${pedidos}" var="p">
                   <div class="pedido-item-box d-flex flex-column flex-sm-row gap-3 align-items-center align-items-sm-start">
                     <img
@@ -401,7 +401,6 @@
                   </div>
                 </c:forEach>
 
-                <!-- Pedidos confirmados de Dulcería / Menú -->
                 <c:forEach items="${sessionScope.pedidosDulceriaHistorial}" var="pd">
                   <div class="pedido-dulceria-box">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
@@ -429,7 +428,7 @@
                   </div>
                 </c:forEach>
 
-                <!-- Comida seleccionada en el carrito de Menú (aún sin confirmar) -->
+                
                 <div id="dulceriaCarritoPerfil"></div>
               </div>
 

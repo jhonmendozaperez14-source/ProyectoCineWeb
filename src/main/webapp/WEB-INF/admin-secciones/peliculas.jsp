@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
-    <!-- PELÍCULAS -->
+   
     <div class="card shadow mb-4">
       <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
         <h2 class="h5 mb-0">Gestión de Películas</h2>
