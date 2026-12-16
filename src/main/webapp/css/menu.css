@@ -1,57 +1,79 @@
-/* Simple menu carousel styles */
-.menu-page {
-  background: #fff;
-  padding: 30px 0 60px;
+/* Dulcería estilo cine + carrito */
+.dulceria-hero {
+  background: linear-gradient(135deg, #0b1120 0%, #270006 65%, #6b0f1a 100%);
+  color: #fff;
+  padding: 28px 0;
+  border-bottom: 3px solid #e53935;
 }
 
-.menu-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-.menu-header h1 {
-  margin: 0 0 6px;
-  font-size: 32px;
-  text-align: center;
-}
-
-.menu-sub {
-  text-align: center;
-  color: #666;
-  margin: 0 0 20px;
-}
-
-.menu-carousel-wrapper {
-  position: relative;
-}
-
-.menu-carousel {
+.dulceria-hero-inner {
   display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  padding: 12px 10px;
-  scroll-behavior: smooth;
-  align-items: stretch;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dulceria-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #fbbf24;
+  margin-bottom: 4px;
+}
+
+.dulceria-hero h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.dulceria-hero p {
+  margin: 0;
+  color: #d1d5db;
+  font-size: 14px;
+}
+
+.dulceria-resumen-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 18px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.menu-page {
+  background: #f5f6f8;
+  padding: 28px 0 60px;
+  min-height: 60vh;
 }
 
 .menu-card {
-  min-width: 240px;
-  max-width: 260px;
   background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+  border: 1px solid #e5e7eb;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
 }
 
 .menu-image {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #f2f2f2;
+  background: #111827;
 }
 
 .menu-image img {
@@ -61,8 +83,21 @@
   display: block;
 }
 
+.menu-badge-precio {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fbbf24;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
 .menu-body {
-  padding: 12px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -72,76 +107,176 @@
 .menu-body h3 {
   margin: 0;
   font-size: 16px;
+  font-weight: 700;
+  color: #111827;
 }
 
 .menu-desc {
   margin: 0;
-  color: #666;
+  color: #4b5563;
   font-size: 13px;
+  line-height: 1.4;
   flex: 1;
 }
 
-.menu-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.menu-price {
-  font-weight: 800;
-  color: #222;
-}
-
 .menu-btn {
-  background: #e53935;
+  background: #9b111e;
   color: #fff;
   border: none;
-  padding: 8px 12px;
+  padding: 9px 12px;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 700;
+  font-size: 14px;
+  transition: background 0.15s ease;
 }
 
-.menu-btn:active {
-  transform: translateY(1px);
+.menu-btn:hover {
+  background: #7f0d18;
 }
 
-.menu-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background: rgba(10, 17, 30, 0.9);
+.carrito-panel {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  position: sticky;
+  top: 20px;
+}
+
+.carrito-header {
+  background: #111827;
   color: #fff;
-  border: none;
-  font-size: 26px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.carrito-body {
+  padding: 16px;
+}
+
+.carrito-vacio {
+  text-align: center;
+  padding: 28px 10px;
+  color: #4b5563;
+}
+
+.carrito-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.carrito-item {
   display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 10;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
 }
 
-.menu-arrow.left { left: 6px; }
-.menu-arrow.right { right: 6px; }
+.carrito-thumb {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
 
-.menu-arrow:focus { outline: 2px solid rgba(255,255,255,0.12); }
+.carrito-info {
+  flex: 1;
+  min-width: 0;
+}
 
-.menu-note {
-  color: #888;
+.carrito-nombre {
+  font-weight: 700;
+  font-size: 14px;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.carrito-precio-unit {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.carrito-controles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-qty {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  color: #111827;
+}
+
+.btn-qty:hover {
+  background: #e5e7eb;
+}
+
+.qty-valor {
+  font-weight: 700;
   font-size: 13px;
-  margin-top: 16px;
+  min-width: 18px;
   text-align: center;
 }
 
-/* scrollbar styling */
-.menu-carousel::-webkit-scrollbar { height: 10px; }
-.menu-carousel::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 10px; }
+.carrito-derecha {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
 
-@media (max-width: 720px) {
-  .menu-card { min-width: 200px; max-width: 200px; }
-  .menu-header h1 { font-size: 28px; }
+.btn-quitar {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.btn-quitar:hover {
+  color: #dc2626;
+}
+
+.carrito-subtotal {
+  font-weight: 700;
+  font-size: 13px;
+  color: #111827;
+}
+
+.btn-confirmar-dulceria {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-confirmar-dulceria:hover {
+  background: #c62828;
 }
