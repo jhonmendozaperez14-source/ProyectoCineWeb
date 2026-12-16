@@ -19,7 +19,7 @@
       <span class="registro-etiqueta">LUXURI CINEMAS</span>
       <h1>¡Felicidades, ${empty sessionScope.usuarioRegistrado ? 'usuario' : sessionScope.usuarioRegistrado}!</h1>
       <p>Felicidades por registrarte a la suscripción mensual de Luxuri Cinemas.</p>
-      <a class="registro-regresar" href="${pageContext.request.contextPath}/boleteria">Ir a Boletería</a>
+      <a class="registro-regresar" href="${pageContext.request.contextPath}/principal">Ir al Menú Principal</a>
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>

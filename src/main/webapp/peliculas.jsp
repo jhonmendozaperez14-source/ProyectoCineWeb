@@ -142,19 +142,46 @@
       const contador = document.getElementById('contadorPeliculas');
       const sinResultados = document.getElementById('sinResultados');
 
-      const generos = new Set();
+      function claveSinTilde(texto) {
+        return (texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+      }
+
+      const generosConTilde = {
+        accion: 'Acción',
+        animacion: 'Animación',
+        ficcion: 'Ficción',
+        cienciaficcion: 'Ciencia Ficción',
+        excitacion: 'Excitación',
+        fantasia: 'Fantasía'
+      };
+
+      const mapaGeneros = new Map();
       const ratings = new Set();
+
       cols.forEach(c => {
-        if (c.dataset.genero) generos.add(c.dataset.genero);
+        const gRaw = (c.dataset.genero || '').trim();
+        if (gRaw) {
+          const clave = claveSinTilde(gRaw);
+          const etiqueta = generosConTilde[clave] || gRaw;
+          if (!mapaGeneros.has(clave) || /[áéíóúÁÉÍÓÚñÑ]/.test(gRaw)) {
+            mapaGeneros.set(clave, etiqueta);
+          }
+          c.dataset.generoClave = clave;
+          const badgeGenero = c.querySelector('.cine-genero');
+          if (badgeGenero) badgeGenero.textContent = mapaGeneros.get(clave);
+        }
         if (c.dataset.rating) ratings.add(c.dataset.rating);
       });
 
-      Array.from(generos).sort().forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g;
-        opt.textContent = g;
-        selGenero.appendChild(opt);
-      });
+      Array.from(mapaGeneros.entries())
+        .sort((a, b) => a[1].localeCompare(b[1], 'es'))
+        .forEach(([clave, etiqueta]) => {
+          const opt = document.createElement('option');
+          opt.value = clave;
+          opt.textContent = etiqueta;
+          selGenero.appendChild(opt);
+        });
+
       Array.from(ratings).sort().forEach(r => {
         const opt = document.createElement('option');
         opt.value = r;
@@ -163,14 +190,14 @@
       });
 
       function filtrar() {
-        const q = inpTitulo.value.trim().toLowerCase();
+        const q = claveSinTilde(inpTitulo.value);
         const g = selGenero.value;
         const r = selRating.value;
         let visibles = 0;
 
         cols.forEach(c => {
-          const okTitulo = !q || c.dataset.titulo.includes(q);
-          const okGenero = g === 'all' || c.dataset.genero === g;
+          const okTitulo = !q || claveSinTilde(c.dataset.titulo).includes(q);
+          const okGenero = g === 'all' || c.dataset.generoClave === g;
           const okRating = r === 'all' || c.dataset.rating === r;
           const mostrar = okTitulo && okGenero && okRating;
           c.classList.toggle('d-none', !mostrar);
@@ -190,9 +217,10 @@
       const modal = new bootstrap.Modal(modalEl);
       document.querySelectorAll('.btn-detalle-cine').forEach(btn => {
         btn.addEventListener('click', function () {
+          const clave = claveSinTilde(this.dataset.genero);
           document.getElementById('modalTitulo').textContent = this.dataset.titulo;
           document.getElementById('modalRating').textContent = this.dataset.rating;
-          document.getElementById('modalGenero').textContent = this.dataset.genero;
+          document.getElementById('modalGenero').textContent = mapaGeneros.get(clave) || this.dataset.genero;
           document.getElementById('modalPrecio').textContent = 'Desde S/ ' + this.dataset.precio;
           document.getElementById('modalDesc').textContent = this.dataset.descripcion;
           document.getElementById('modalImg').src = this.dataset.imagen;
