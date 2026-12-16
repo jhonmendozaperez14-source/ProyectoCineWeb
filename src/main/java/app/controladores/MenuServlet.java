@@ -7,9 +7,14 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import app.data.MenuDAO;
 import app.data.interfaces.IMenuItem;
+import app.modelos.CarritoItem;
 import app.modelos.MenuItem;
 import app.modelos.Usuario;
 
@@ -56,6 +61,7 @@ public class MenuServlet extends HttpServlet {
 		try {
 			double total = 0;
 			int cantidadTotal = 0;
+			List<CarritoItem> itemsPedido = new ArrayList<>();
 
 			for (int i = 0; i < ids.length; i++) {
 				int id = Integer.parseInt(ids[i]);
@@ -64,6 +70,7 @@ public class MenuServlet extends HttpServlet {
 				if (prod != null) {
 					total += prod.getPrecio() * cant;
 					cantidadTotal += cant;
+					itemsPedido.add(new CarritoItem(prod, cant));
 				}
 			}
 
@@ -78,6 +85,20 @@ public class MenuServlet extends HttpServlet {
 
 			session.setAttribute("pedidoDulceria",
 				codigoPedido + "|" + usuarioLogueado.getUsuario() + "|" + cantidadTotal + "|" + String.format("%.2f", total));
+
+			@SuppressWarnings("unchecked")
+			List<Object> historialDulceria = (List<Object>) session.getAttribute("pedidosDulceriaHistorial");
+			if (historialDulceria == null) {
+				historialDulceria = new ArrayList<>();
+			}
+			Map<String, Object> resumenPedido = new HashMap<>();
+			resumenPedido.put("codigoPedido", codigoPedido);
+			resumenPedido.put("cantidadTotal", cantidadTotal);
+			resumenPedido.put("total", total);
+			resumenPedido.put("items", itemsPedido);
+			historialDulceria.add(0, resumenPedido);
+			session.setAttribute("pedidosDulceriaHistorial", historialDulceria);
+
 			session.setAttribute("MENSAJE", "¡Pedido confirmado! Código " + codigoPedido);
 		} catch (Exception e) {
 			e.printStackTrace();

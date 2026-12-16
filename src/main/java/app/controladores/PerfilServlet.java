@@ -1,7 +1,11 @@
 package app.controladores;
 
 import java.io.IOException;
+import java.util.List;
 
+import app.data.BoletoDAO;
+import app.data.interfaces.IBoleto;
+import app.modelos.Boleto;
 import app.modelos.Usuario;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -13,6 +17,7 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet("/perfil")
 public class PerfilServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
+    private IBoleto boletoDAO = new BoletoDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -22,6 +27,10 @@ public class PerfilServlet extends HttpServlet {
         if (u == null) {
             response.sendRedirect(request.getContextPath() + "/formulario");
             return;
+        }
+        if ("CLIENTE".equals(u.getRol())) {
+            List<Boleto> pedidos = boletoDAO.obtenerPorUsuario(u.getUsuario());
+            request.setAttribute("pedidos", pedidos);
         }
         request.getRequestDispatcher("/perfil.jsp").forward(request, response);
     }

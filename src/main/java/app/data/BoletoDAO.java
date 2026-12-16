@@ -71,4 +71,36 @@ public class BoletoDAO implements IBoleto {
 		}
 		return lista;
 	}
+
+	@Override
+	public List<Boleto> obtenerPorUsuario(String usuarioNombre) {
+		List<Boleto> lista = new ArrayList<>();
+		String sql = "SELECT id, codigo_ticket, usuario_nombre, sucursal_codigo, sucursal_nombre, pelicula_codigo, pelicula_titulo, horario, cantidad, precio_unitario, total, imagen, fecha_compra FROM boleto WHERE usuario_nombre = ? ORDER BY id DESC";
+		try (Connection cnx = Mysql.obtenerConexion();
+		     PreparedStatement ps = cnx.prepareStatement(sql)) {
+			ps.setString(1, usuarioNombre);
+			try (ResultSet rs = ps.executeQuery()) {
+				while (rs.next()) {
+					Boleto b = new Boleto();
+					b.setId(rs.getInt("id"));
+					b.setCodigoTicket(rs.getString("codigo_ticket"));
+					b.setUsuarioNombre(rs.getString("usuario_nombre"));
+					b.setSucursalCodigo(rs.getString("sucursal_codigo"));
+					b.setSucursalNombre(rs.getString("sucursal_nombre"));
+					b.setPeliculaCodigo(rs.getString("pelicula_codigo"));
+					b.setPeliculaTitulo(rs.getString("pelicula_titulo"));
+					b.setHorario(rs.getString("horario"));
+					b.setCantidad(rs.getInt("cantidad"));
+					b.setPrecioUnitario(rs.getDouble("precio_unitario"));
+					b.setTotal(rs.getDouble("total"));
+					b.setImagen(rs.getString("imagen"));
+					b.setFechaCompra(rs.getString("fecha_compra"));
+					lista.add(b);
+				}
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return lista;
+	}
 }
